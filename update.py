@@ -19,6 +19,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.request
 
 UPSTREAM = "MotoSquid/PS5-Kraken-Jailbreak"
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -44,6 +45,12 @@ PAYLOADS = [
          category="Load in this order", author="drakmor; 14.00 build by MotoSquid",
          description="Load third. Puts folders in /data/homebrew on the Home screen. "
                      "Needs the AniketosHEN 2.1 build from this list."),
+    # Published as a release download, so "catalog" names its entry in Kraken's payloads/catalog.json.
+    dict(id="recompstore-installer", name="RecompStore installer (14.00)", version="4.0.0",
+         path="artifacts/recomp-store/RecompStore-Installer-14.00.elf", catalog="recompstore-installer",
+         category="Apps", author="elripalda; 14.00 build by MotoSquid",
+         description="Installs the RecompStore homebrew store. Run once, after kstuff, AniketosHEN and ShadowMountPlus. "
+                     "The store is tested on 14.00; this full installer is not yet."),
     dict(id="mount-retro", name="RetroArch mount helper", version="1.0",
          path="artifacts/retroarch/mount-retro.elf",
          category="Only if needed", author="MotoSquid",
@@ -60,6 +67,20 @@ def git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), *args], text=True).strip()
 
 
+def release_file(repo, entry_id):
+    """Download a release file and check it against Kraken's pinned size and hash."""
+    catalog = json.loads((repo / "payloads/catalog.json").read_text(encoding="utf-8"))
+    entries = catalog["payloads"] if isinstance(catalog, dict) else catalog
+    entry = next((e for e in entries if e["id"] == entry_id), None)
+    if not entry or not entry.get("url", "").startswith(f"https://github.com/{UPSTREAM}/releases/download/"):
+        sys.exit(f"STOPPED: no Kraken release link for {entry_id}. payloads.json was not changed.")
+    with urllib.request.urlopen(entry["url"], timeout=120) as r:
+        data = r.read(entry["size"] + 1)
+    if len(data) != entry["size"] or hashlib.sha256(data).hexdigest() != entry["sha256"]:
+        sys.exit(f"STOPPED: {entry_id} does not match Kraken's catalog. payloads.json was not changed.")
+    return entry["url"], data
+
+
 def build(repo):
     commit = git(repo, "rev-parse", "HEAD")
     date = git(repo, "log", "-1", "--format=%cs")
@@ -74,9 +95,13 @@ def build(repo):
             print(f"Skipped {p['name']}: it is added when this runs on GitHub.")
             continue
         file = repo / p["path"]
-        if file.is_symlink() or not file.is_file():
+        release_url = None
+        if p.get("catalog"):
+            release_url, data = release_file(repo, p["catalog"])
+        elif file.is_symlink() or not file.is_file():
             sys.exit(f"STOPPED: {p['path']} is gone upstream. payloads.json was not changed.")
-        data = file.read_bytes()
+        else:
+            data = file.read_bytes()
         name = file.name
         if p.get("unpack"):
             name = file.stem
@@ -95,6 +120,8 @@ def build(repo):
         if p.get("unpack"):
             unpacked.append((sha[:12], name, data))
             item["url"] = f"https://raw.githubusercontent.com/{MY_REPO}/{MY_BRANCH}/files/{sha[:12]}/{name}"
+        elif release_url:
+            item["url"] = release_url
         else:
             item["url"] = prev["url"] if same else f"https://raw.githubusercontent.com/{UPSTREAM}/{commit}/{p['path']}"
         item["version"] = p["version"]

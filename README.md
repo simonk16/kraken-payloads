@@ -21,6 +21,8 @@ For PS5 firmware **14.00** only.
 3. AniketosHEN, sent once from the Home screen, then wait a minute
 4. ShadowMountPlus
 
+Run `RecompStore installer` once, after those four. Its store is tested on 14.00, but the full installer is not yet.
+
 `RetroArch mount helper` replaces ShadowMountPlus if that will not work. Do not run both.
 `Toolbox reset` brings back a missing Toolbox while AniketosHEN is running.
 
@@ -35,8 +37,8 @@ offers the update; nothing is installed on the PS5 by itself. Version labels are
 - The 14.10 kstuff build: wrong firmware.
 - Payload Manager: it hides copies of itself in custom sources.
 - `AniketosHEN.elf`: it contains a different build from the tested `bootstrapper.elf`.
-- RetroArch, stores and emulators: these are folders or app images, not payloads.
-- Inkjet, RecompStore and Orbit Store helper files: they only work as part of those apps.
+- RetroArch, ProsperoStore and emulators: these are folders or app images, not payloads.
+- Inkjet, RecompStore and Orbit Store internal helper files: they only work as part of those apps.
 
 ## Credits
 
