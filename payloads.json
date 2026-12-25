@@ -1,0 +1,74 @@
+{
+  "name": "Kraken 14.00 Payloads",
+  "payloads": [
+    {
+      "id": "kstuff-ng-1400-p3",
+      "name": "1. kstuff-ng P3 (14.00)",
+      "filename": "kstuff-ng-14.00-notf-fpkgp2-p3.elf",
+      "url": "https://raw.githubusercontent.com/MotoSquid/PS5-Kraken-Jailbreak/4e56df35be9e70369b6d897467137a7ece12933e/artifacts/kstuff/kstuff-ng-14.00-notf-fpkgp2-p3.elf",
+      "version": "1.05",
+      "last_update": "2026-12-24",
+      "category": "Load in this order",
+      "description": "Load first after every jailbreak. Lets homebrew run. Tested on 14.00 only.",
+      "author": "EchoStretch, mja00 and others",
+      "source": "https://github.com/MotoSquid/PS5-Kraken-Jailbreak",
+      "details_url": "https://github.com/MotoSquid/PS5-Kraken-Jailbreak/blob/main/artifacts/kstuff/README.md",
+      "checksum": "86ef057dfb1bbd787b0c8e8e9d388bb48a9a5ed6f142172c64031a5ba8cdd0d5"
+    },
+    {
+      "id": "aniketoshen-1400",
+      "name": "2. AniketosHEN (14.00)",
+      "filename": "bootstrapper.elf",
+      "url": "https://raw.githubusercontent.com/simonk16/kraken-payloads/main/files/9649e776996b/bootstrapper.elf",
+      "version": "2.1",
+      "last_update": "2026-12-24",
+      "category": "Load in this order",
+      "description": "Load second, from the Home screen, once kstuff is running. Adds the Toolbox and overlay. Send once and wait a minute. Back up saves first.",
+      "author": "xS3Cx, Andrew-dll; port by MotoSquid",
+      "source": "https://github.com/MotoSquid/PS5-Kraken-Jailbreak",
+      "details_url": "https://github.com/MotoSquid/PS5-Kraken-Jailbreak/blob/main/artifacts/aniketoshen-1400/README.md",
+      "checksum": "9649e776996b52f683e9529be6c2aadd2813a4659d31de5ad98b6b33867604ea"
+    },
+    {
+      "id": "shadowmountplus-1400",
+      "name": "3. ShadowMountPlus (14.00)",
+      "filename": "shadowmountplus.elf",
+      "url": "https://raw.githubusercontent.com/MotoSquid/PS5-Kraken-Jailbreak/4e56df35be9e70369b6d897467137a7ece12933e/artifacts/shadowmountplus/shadowmountplus.elf",
+      "version": "1.7beta13",
+      "last_update": "2026-12-24",
+      "category": "Load in this order",
+      "description": "Load third. Puts folders in /data/homebrew on the Home screen. Needs the AniketosHEN 2.1 build from this list.",
+      "author": "drakmor; 14.00 build by MotoSquid",
+      "source": "https://github.com/MotoSquid/PS5-Kraken-Jailbreak",
+      "details_url": "https://github.com/MotoSquid/PS5-Kraken-Jailbreak/blob/main/artifacts/shadowmountplus/README.md",
+      "checksum": "c86272e42c3a8f1e4f2017bd17fea3b6dc7c446e856afb3a4e4a76d31924f9cd"
+    },
+    {
+      "id": "mount-retro",
+      "name": "RetroArch mount helper",
+      "filename": "mount-retro.elf",
+      "url": "https://raw.githubusercontent.com/MotoSquid/PS5-Kraken-Jailbreak/4e56df35be9e70369b6d897467137a7ece12933e/artifacts/retroarch/mount-retro.elf",
+      "version": "1.0",
+      "last_update": "2026-12-24",
+      "category": "Only if needed",
+      "description": "Fallback for RetroArch. Use instead of ShadowMountPlus, not alongside it.",
+      "author": "MotoSquid",
+      "source": "https://github.com/MotoSquid/PS5-Kraken-Jailbreak",
+      "details_url": "https://github.com/MotoSquid/PS5-Kraken-Jailbreak/blob/main/artifacts/retroarch/README.md",
+      "checksum": "b0b923e37ab124f8a5cbb9f6c4bf3136cb957cf929eb35b257bbbd969c2cc37c"
+    },
+    {
+      "id": "shellui-toolbox",
+      "name": "Toolbox reset",
+      "filename": "shellui-toolbox.elf",
+      "url": "https://raw.githubusercontent.com/MotoSquid/PS5-Kraken-Jailbreak/4e56df35be9e70369b6d897467137a7ece12933e/artifacts/shellui-reset/shellui-toolbox.elf",
+      "version": "1.0",
+      "last_update": "2026-12-24",
+      "category": "Only if needed",
+      "description": "Restarts the Home screen and asks AniketosHEN to bring its Toolbox back. Only works while AniketosHEN is running.",
+      "author": "MotoSquid",
+      "source": "https://github.com/MotoSquid/PS5-Kraken-Jailbreak",
+      "checksum": "d0deb036f7d9cf2fa46ea98caac8c771edd6a65c7f92bde040ffdda5c3956328"
+    }
+  ]
+}
