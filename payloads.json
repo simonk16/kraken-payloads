@@ -44,6 +44,20 @@
       "checksum": "c86272e42c3a8f1e4f2017bd17fea3b6dc7c446e856afb3a4e4a76d31924f9cd"
     },
     {
+      "id": "recompstore-installer",
+      "name": "RecompStore installer (14.00)",
+      "filename": "RecompStore-Installer-14.00.elf",
+      "url": "https://github.com/MotoSquid/PS5-Kraken-Jailbreak/releases/download/v2.0.0/RecompStore-Installer-14.00.elf",
+      "version": "4.0.0",
+      "last_update": "2026-12-24",
+      "category": "Apps",
+      "description": "Installs the RecompStore homebrew store. Run once, after kstuff, AniketosHEN and ShadowMountPlus. The store is tested on 14.00; this full installer is not yet.",
+      "author": "elripalda; 14.00 build by MotoSquid",
+      "source": "https://github.com/MotoSquid/PS5-Kraken-Jailbreak",
+      "details_url": "https://github.com/MotoSquid/PS5-Kraken-Jailbreak/blob/main/artifacts/recomp-store/README.md",
+      "checksum": "f02bd11fe1df7ce0954c082bc4657167369c2500f044d172d268081c109759d6"
+    },
+    {
       "id": "mount-retro",
       "name": "RetroArch mount helper",
       "filename": "mount-retro.elf",
